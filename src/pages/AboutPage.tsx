@@ -52,7 +52,7 @@ export function AboutPage() {
       {/* Story & Leadership Split Section */}
       <section className="border-b border-border-subtle bg-muted-surface py-12 md:py-20">
         <div className="mx-auto grid max-w-[1280px] grid-cols-1 items-center gap-8 px-4 md:grid-cols-12 md:px-6 lg:gap-12">
-          <div className="space-y-5 md:col-span-6">
+          <div className="min-w-0 space-y-5 md:col-span-6">
             <p className="font-mono text-xs font-semibold tracking-[0.08em] text-ink-muted uppercase">
               OUR STORY &amp; LEADERSHIP
             </p>
@@ -86,7 +86,7 @@ export function AboutPage() {
             </div>
           </div>
 
-          <div className="md:col-span-6">
+          <div className="min-w-0 md:col-span-6">
             <div className="overflow-hidden rounded-[8px] border border-border-strong bg-surface p-3">
               <AssetImage
                 src={ASSETS.servicesOverview.src}

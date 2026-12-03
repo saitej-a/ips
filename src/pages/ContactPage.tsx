@@ -112,7 +112,7 @@ export function ContactPage() {
       <section className="border-b border-border-subtle bg-muted-surface py-12 md:py-16">
         <div className="mx-auto grid max-w-[1280px] grid-cols-1 gap-8 px-4 md:px-6 lg:grid-cols-12">
           {/* Left Column (5 cols): Direct Channels & Locations */}
-          <div className="space-y-4 lg:col-span-5">
+          <div className="min-w-0 space-y-4 lg:col-span-5">
             {/* Call Card */}
             <Card className="p-5">
               <div className="flex items-start gap-3.5">
@@ -240,7 +240,7 @@ export function ContactPage() {
           </div>
 
           {/* Right Column (7 cols): Pure Frontend Callback Validation Form */}
-          <div className="lg:col-span-7">
+          <div className="min-w-0 lg:col-span-7">
             <Card className="p-6 md:p-8">
               {submittedData ? (
                 <div className="space-y-6">
@@ -298,10 +298,14 @@ export function ContactPage() {
 
                   <div className="flex flex-col gap-3 sm:flex-row">
                     <Button asChild variant="primary" size="lg" className="w-full sm:flex-1">
-                      <a href={getTelHref()} className="whitespace-nowrap">
-                        <Phone className="h-4 w-4" aria-hidden="true" />
-                        <span className="font-mono tabular-nums">
-                          Call {COMPANY.phoneDisplay} Now
+                      <a href={getTelHref()}>
+                        <Phone className="h-4 w-4 shrink-0" aria-hidden="true" />
+                        <span>
+                          Call{' '}
+                          <span className="font-mono tabular-nums whitespace-nowrap">
+                            {COMPANY.phoneDisplay}
+                          </span>{' '}
+                          Now
                         </span>
                       </a>
                     </Button>

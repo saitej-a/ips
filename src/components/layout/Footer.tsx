@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import { ExternalLink, Mail, MapPin, Phone } from 'lucide-react';
-import { ASSETS } from '@/data/assets';
+import { BrandLogo } from '@/components/shared/BrandLogo';
 import { COMPANY } from '@/data/company';
 import { PRODUCT_CATEGORIES } from '@/data/products';
 import { getMailtoHref, getTelHref } from '@/lib/contact';
@@ -21,14 +21,8 @@ export function Footer() {
         <div className="grid grid-cols-1 gap-8 md:grid-cols-2 xl:grid-cols-4 xl:gap-10">
           {/* Column 1: Brand Summary */}
           <div className="space-y-4">
-            <Link to="/" className="inline-block rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F8F32B]">
-              <span className="inline-flex items-center rounded-lg border border-border-subtle bg-white px-2.5 py-1.5">
-                <img
-                  src={ASSETS.logo.src}
-                  alt={ASSETS.logo.alt}
-                  className="h-9 w-auto object-contain"
-                />
-              </span>
+            <Link to="/" className="inline-block rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F8F32B]">
+              <BrandLogo animated={false} surface="dark" className="h-12" />
             </Link>
             <div>
               <p className="font-display text-base font-bold tracking-tight text-white">

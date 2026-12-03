@@ -60,7 +60,7 @@ export function ServicesPage() {
               >
                 <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-center">
                   {/* Left: Service Details */}
-                  <div className="space-y-5 lg:col-span-7">
+                  <div className="min-w-0 space-y-5 lg:col-span-7">
                     <div className="flex items-center gap-3">
                       <span className="inline-flex h-11 w-11 items-center justify-center rounded-[6px] border border-[#000000] bg-accent text-on-accent font-mono text-sm font-bold">
                         {service.number}
@@ -90,10 +90,13 @@ export function ServicesPage() {
 
                     <div className="flex flex-col gap-3 pt-1 sm:flex-row">
                       <Button asChild variant="primary">
-                        <a href={getTelHref()} className="whitespace-nowrap">
-                          <Phone className="h-4 w-4" aria-hidden="true" />
-                          <span className="font-mono tabular-nums">
-                            {service.ctaLabel}: {COMPANY.phoneDisplay}
+                        <a href={getTelHref()}>
+                          <Phone className="h-4 w-4 shrink-0" aria-hidden="true" />
+                          <span>
+                            {service.ctaLabel}:{' '}
+                            <span className="font-mono tabular-nums whitespace-nowrap">
+                              {COMPANY.phoneDisplay}
+                            </span>
                           </span>
                         </a>
                       </Button>
@@ -114,7 +117,7 @@ export function ServicesPage() {
                   </div>
 
                   {/* Right: Verified Installation Photo (Service #2) OR Crisp Numbered Spec Panel */}
-                  <div className="lg:col-span-5">
+                  <div className="min-w-0 lg:col-span-5">
                     {asset ? (
                       <div className="space-y-2.5 rounded-[8px] border border-border-subtle bg-muted-surface p-3">
                         <AssetImage

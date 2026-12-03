@@ -90,7 +90,7 @@ export function GuidedPowerSelector() {
 
         <div className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-12 md:items-start lg:gap-8">
           {/* Left Panel (7 Columns — 3 Input Steps) */}
-          <div className="space-y-6 md:col-span-7">
+          <div className="min-w-0 space-y-6 md:col-span-7">
             {/* Step 1: Property Type */}
             <fieldset className="rounded-[8px] border border-border-subtle bg-surface p-5 md:p-7">
               <legend
@@ -234,7 +234,7 @@ export function GuidedPowerSelector() {
           </div>
 
           {/* Right Panel (5 Columns — Sticky Recommendation Instrument Card) */}
-          <div className="md:col-span-5 md:sticky md:top-24">
+          <div className="min-w-0 md:col-span-5 md:sticky md:top-24">
             <div className="rounded-[8px] border border-[#3E425E] bg-[#2B2D42] p-6 text-white md:p-7">
               <div className="flex items-center justify-between gap-2 border-b border-[#3E425E] pb-4">
                 <span className="font-mono text-xs font-semibold tracking-[0.08em] text-[#F8F32B] uppercase">
@@ -326,10 +326,14 @@ export function GuidedPowerSelector() {
 
               <div className="mt-6 flex flex-col gap-3">
                 <Button asChild variant="primary" size="lg" className="w-full">
-                  <a href={getTelHref()} className="whitespace-nowrap">
-                    <Phone className="h-4 w-4" aria-hidden="true" />
-                    <span className="font-mono tabular-nums">
-                      Call {COMPANY.phoneDisplay} to Confirm Capacity
+                  <a href={getTelHref()}>
+                    <Phone className="h-4 w-4 shrink-0" aria-hidden="true" />
+                    <span>
+                      Call{' '}
+                      <span className="font-mono tabular-nums whitespace-nowrap">
+                        {COMPANY.phoneDisplay}
+                      </span>{' '}
+                      to Confirm Capacity
                     </span>
                   </a>
                 </Button>

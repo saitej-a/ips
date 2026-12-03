@@ -10,8 +10,8 @@ import {
   DialogTrigger,
 } from '@/components/ui/dialog';
 import { Button } from '@/components/ui/button';
+import { BrandLogo } from '@/components/shared/BrandLogo';
 import { ThemeToggle } from '@/components/shared/ThemeToggle';
-import { ASSETS } from '@/data/assets';
 import { COMPANY } from '@/data/company';
 import type { Theme } from '@/hooks/useTheme';
 import { getTelHref, getWhatsAppHref } from '@/lib/contact';
@@ -29,33 +29,33 @@ const NAV_LINKS = [
 interface NavbarProps {
   theme: Theme;
   onToggleTheme: () => void;
+  hideLogo?: boolean;
 }
 
-export function Navbar({ theme, onToggleTheme }: NavbarProps) {
+export function Navbar({ theme, onToggleTheme, hideLogo = false }: NavbarProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
 
   return (
     <div className="border-b border-border-subtle bg-surface">
       <div className="mx-auto flex h-[68px] max-w-[1280px] items-center justify-between gap-4 px-4 md:px-6">
-        {/* Brand Logo inside crisp white pill wrapper */}
+        {/* Brand Logo (transparent SVG adapted to active theme) */}
         <Link
           to="/"
-          className="inline-flex shrink-0 items-center rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2B2D42] focus-visible:ring-offset-2 dark:focus-visible:ring-[#F8F32B] dark:focus-visible:ring-offset-[#1C1E2E]"
+          className="inline-flex shrink-0 items-center rounded-md py-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2B2D42] focus-visible:ring-offset-2 dark:focus-visible:ring-[#F8F32B] dark:focus-visible:ring-offset-[#1C1E2E]"
           aria-label="Integrated Power Systems — Go to Home"
         >
-          <span className="inline-flex items-center rounded-lg border border-border-subtle bg-white px-2.5 py-1">
-            <img
-              src={ASSETS.logo.src}
-              alt={ASSETS.logo.alt}
-              className="h-9 w-auto object-contain"
-            />
-          </span>
+          <BrandLogo
+            svgId="navbar-brand-logo-svg"
+            hideSvg={hideLogo}
+            surface={theme}
+            className="h-10 lg:h-12"
+          />
         </Link>
 
         {/* Desktop & Tablet Navigation */}
         <nav
           aria-label="Primary Navigation"
-          className="hidden md:flex md:items-center md:gap-4 lg:gap-7"
+          className="hidden md:flex md:items-center md:gap-3 lg:gap-7"
         >
           {NAV_LINKS.map((item) => (
             <NavLink
@@ -85,10 +85,10 @@ export function Navbar({ theme, onToggleTheme }: NavbarProps) {
             asChild
             variant="primary"
             size="default"
-            className="hidden md:inline-flex"
+            className="hidden whitespace-nowrap md:inline-flex md:px-3.5 lg:px-5"
           >
             <a href={getTelHref()} className="whitespace-nowrap">
-              <Phone className="h-4 w-4" aria-hidden="true" />
+              <Phone className="h-4 w-4 shrink-0" aria-hidden="true" />
               <span className="hidden lg:inline font-mono tabular-nums">
                 Call {COMPANY.phoneDisplay}
               </span>

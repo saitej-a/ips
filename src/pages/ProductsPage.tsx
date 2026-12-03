@@ -214,10 +214,14 @@ export function ProductsPage() {
 
                     <CardFooter className="mt-auto flex flex-col gap-2.5 border-t border-border-subtle pt-4">
                       <Button asChild variant="primary" className="w-full">
-                        <a href={getTelHref()} className="whitespace-nowrap">
-                          <Phone className="h-4 w-4" aria-hidden="true" />
-                          <span className="font-mono tabular-nums">
-                            Call {COMPANY.phoneDisplay} for Sizing
+                        <a href={getTelHref()}>
+                          <Phone className="h-4 w-4 shrink-0" aria-hidden="true" />
+                          <span>
+                            Call{' '}
+                            <span className="font-mono tabular-nums whitespace-nowrap">
+                              {COMPANY.phoneDisplay}
+                            </span>{' '}
+                            for Sizing
                           </span>
                         </a>
                       </Button>
