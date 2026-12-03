@@ -55,8 +55,14 @@ export function HospitalProofSection() {
                     <AssetImage
                       src={asset.src}
                       alt={asset.alt}
-                      aspectRatio="4:3"
-                      dimensionsLabel="800×600"
+                      aspectRatio={item.aspectRatio}
+                      dimensionsLabel={
+                        item.aspectRatio === '1:1'
+                          ? '800×800'
+                          : item.aspectRatio === '3:4'
+                            ? '600×800'
+                            : '800×600'
+                      }
                       fallbackLabel={item.facilityName}
                       objectPosition={asset.objectPosition}
                     />

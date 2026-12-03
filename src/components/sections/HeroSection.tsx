@@ -1,4 +1,4 @@
-import { motion } from 'framer-motion';
+import { motion, useReducedMotion } from 'framer-motion';
 import {
   Activity,
   ArrowDown,
@@ -37,7 +37,13 @@ const TRUST_ITEMS = [
 
 const UI_EASE: [number, number, number, number] = [0.2, 0, 0, 1];
 
+// 5 seamless 40-unit sine cycles (x = 0..200) for continuous GPU-composited scrolling inside a 120-unit viewport
+const SINE_WAVE_PATH =
+  'M 0 16 C 7 2, 13 2, 20 16 C 27 30, 33 30, 40 16 C 47 2, 53 2, 60 16 C 67 30, 73 30, 80 16 C 87 2, 93 2, 100 16 C 107 30, 113 30, 120 16 C 127 2, 133 2, 140 16 C 147 30, 153 30, 160 16 C 167 2, 173 2, 180 16 C 187 30, 193 30, 200 16';
+
 export function HeroSection() {
+  const prefersReducedMotion = useReducedMotion();
+
   return (
     <section className="border-b border-border-subtle bg-canvas py-10 md:py-16 lg:py-20">
       <div className="mx-auto max-w-[1280px] px-4 md:px-6">
@@ -128,18 +134,46 @@ export function HeroSection() {
               <div className="border-t border-[#3E425E] bg-[#1C1E2E] px-4 py-3">
                 <div className="flex items-center justify-between gap-3">
                   <div className="min-w-0">
-                    <p className="font-mono text-[11px] font-semibold tracking-[0.06em] text-[#8D99AE] uppercase">
-                      Output Waveform
-                    </p>
-                    <p className="font-mono text-xs font-semibold text-white">
+                    <div className="flex items-center gap-2">
+                      <p className="font-mono text-[11px] font-semibold tracking-[0.06em] text-[#8D99AE] uppercase">
+                        Output Waveform
+                      </p>
+                      <span className="inline-flex items-center gap-1 rounded-[4px] border border-[#3E425E] bg-[#2B2D42] px-1.5 py-0.5 font-mono text-[10px] font-semibold text-[#4ADE80] tabular-nums">
+                        <motion.span
+                          aria-hidden="true"
+                          className="h-1.5 w-1.5 rounded-full bg-[#4ADE80]"
+                          animate={
+                            prefersReducedMotion
+                              ? undefined
+                              : { opacity: [1, 0.35, 1] }
+                          }
+                          transition={
+                            prefersReducedMotion
+                              ? undefined
+                              : {
+                                  duration: 1.2,
+                                  repeat: Infinity,
+                                  ease: 'easeInOut',
+                                }
+                          }
+                        />
+                        50 Hz
+                      </span>
+                    </div>
+                    <p className="mt-0.5 font-mono text-xs font-semibold text-white">
                       Pure Sine Wave • Clean Regulated AC
                     </p>
                   </div>
                   <svg
                     viewBox="0 0 120 32"
-                    className="h-8 w-28 shrink-0"
+                    className="h-8 w-28 shrink-0 overflow-hidden rounded-[4px] border border-[#3E425E] bg-[#232537]"
                     aria-hidden="true"
                   >
+                    <defs>
+                      <clipPath id="hero-sine-clip">
+                        <rect x="0" y="0" width="120" height="32" />
+                      </clipPath>
+                    </defs>
                     <line
                       x1="0"
                       y1="16"
@@ -148,16 +182,67 @@ export function HeroSection() {
                       stroke="#3E425E"
                       strokeWidth="1"
                     />
-                    <motion.path
-                      d="M 2 16 C 12 2, 22 2, 32 16 C 42 30, 52 30, 62 16 C 72 2, 82 2, 92 16 C 102 30, 110 30, 118 16"
-                      fill="none"
-                      stroke="#F8F32B"
-                      strokeWidth="2.2"
-                      strokeLinecap="round"
-                      initial={{ pathLength: 0, opacity: 0.4 }}
-                      animate={{ pathLength: 1, opacity: 1 }}
-                      transition={{ duration: 1.1, ease: UI_EASE }}
+                    <line
+                      x1="40"
+                      y1="0"
+                      x2="40"
+                      y2="32"
+                      stroke="#3E425E"
+                      strokeWidth="0.75"
+                      strokeDasharray="2 2"
                     />
+                    <line
+                      x1="80"
+                      y1="0"
+                      x2="80"
+                      y2="32"
+                      stroke="#3E425E"
+                      strokeWidth="0.75"
+                      strokeDasharray="2 2"
+                    />
+                    <g clipPath="url(#hero-sine-clip)">
+                      <motion.path
+                        d={SINE_WAVE_PATH}
+                        fill="none"
+                        stroke="#8D99AE"
+                        strokeOpacity="0.3"
+                        strokeWidth="1.25"
+                        strokeLinecap="round"
+                        initial={{ x: -20 }}
+                        animate={
+                          prefersReducedMotion ? { x: -20 } : { x: [-20, -60] }
+                        }
+                        transition={
+                          prefersReducedMotion
+                            ? { duration: 0 }
+                            : {
+                                duration: 2.2,
+                                repeat: Infinity,
+                                ease: 'linear',
+                              }
+                        }
+                      />
+                      <motion.path
+                        d={SINE_WAVE_PATH}
+                        fill="none"
+                        stroke="#F8F32B"
+                        strokeWidth="2.2"
+                        strokeLinecap="round"
+                        initial={{ x: -40 }}
+                        animate={
+                          prefersReducedMotion ? { x: -40 } : { x: [-40, 0] }
+                        }
+                        transition={
+                          prefersReducedMotion
+                            ? { duration: 0 }
+                            : {
+                                duration: 1.15,
+                                repeat: Infinity,
+                                ease: 'linear',
+                              }
+                        }
+                      />
+                    </g>
                   </svg>
                 </div>
 

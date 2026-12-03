@@ -93,10 +93,17 @@ export function GuidedPowerSelector() {
           <div className="space-y-6 md:col-span-7">
             {/* Step 1: Property Type */}
             <fieldset className="rounded-[8px] border border-border-subtle bg-surface p-5 md:p-7">
-              <legend className="font-mono text-xs font-semibold tracking-[0.08em] text-ink-muted uppercase px-1">
+              <legend
+                id="selector-step-1-legend"
+                className="font-mono text-xs font-semibold tracking-[0.08em] text-ink-muted uppercase px-1"
+              >
                 Step 1 — Where will you use this system?
               </legend>
-              <div className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2">
+              <div
+                role="radiogroup"
+                aria-labelledby="selector-step-1-legend"
+                className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2"
+              >
                 {PROPERTY_OPTIONS.map((option) => {
                   const selected = propertyType === option.id;
                   return (
@@ -130,10 +137,17 @@ export function GuidedPowerSelector() {
 
             {/* Step 2: Power Problem */}
             <fieldset className="rounded-[8px] border border-border-subtle bg-surface p-5 md:p-7">
-              <legend className="font-mono text-xs font-semibold tracking-[0.08em] text-ink-muted uppercase px-1">
+              <legend
+                id="selector-step-2-legend"
+                className="font-mono text-xs font-semibold tracking-[0.08em] text-ink-muted uppercase px-1"
+              >
                 Step 2 — What power problem do you want to solve?
               </legend>
-              <div className="mt-3 space-y-2.5">
+              <div
+                role="radiogroup"
+                aria-labelledby="selector-step-2-legend"
+                className="mt-3 space-y-2.5"
+              >
                 {PROBLEM_OPTIONS.map((option) => {
                   const selected = powerProblem === option.id;
                   return (

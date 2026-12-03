@@ -81,7 +81,7 @@ export function ProductsPage() {
       </section>
 
       {/* Sticky Category Filter Bar */}
-      <div className="sticky top-[102px] z-20 border-b border-border-subtle bg-surface/98 py-3 md:top-[106px]">
+      <div className="sticky top-[113px] z-20 border-b border-border-subtle bg-surface py-3 sm:top-[97px] md:top-[105px]">
         <div className="mx-auto flex max-w-[1280px] flex-col gap-2 px-4 md:flex-row md:items-center md:justify-between md:px-6">
           <nav
             aria-label="Product Categories"
